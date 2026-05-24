@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { Container } from "../container";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { Link } from "next-view-transitions";
 
 type Navitems = {
   title: string;
@@ -53,17 +53,19 @@ export const NavBar = () => {
         }}
         transition={{
           duration: 0.25,
-          ease: [0.22, 1, 0.36, 1],
+          ease: "linear",
         }}
         className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-4xl items-center justify-between rounded-full bg-white px-4 py-2 dark:bg-neutral-900"
       >
-        <Image
-          src={"/avatar.webp"}
-          height={100}
-          width={100}
-          alt="image"
-          className="h-10 w-10 rounded-full"
-        />
+        <Link href={"/"}>
+          <Image
+            src={"/avatar.webp"}
+            height={100}
+            width={100}
+            alt="image"
+            className="h-10 w-10 rounded-full"
+          />
+        </Link>
         <div className="flex items-center">
           {navItems.map((item, idx) => (
             <Link

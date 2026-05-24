@@ -1,0 +1,53 @@
+---
+title: "Getting Started with Next js"
+description: "Tailwind CSS is a utility-first CSS framework that allows you to build modern websites without ever leaving your HTML. Let's explore the basics of Tailwind CSS and how it can revolutionize your workflow."
+image: "/avatar.webp"
+date: "2021-01-01"
+---
+
+# Introduction to Next.js: The Ultimate Full-Stack Framework for the Modern Web
+
+In the fast-evolving landscape of frontend development, efficiency, speed, and user experience dictate success. For years, developers loved React for its component-driven architecture, declarative UI, and robust ecosystem. However, rendering large applications entirely on the client side introduced notable trade-offs: bloated JavaScript bundles, slow initial page loads, and fragile Search Engine Optimization (SEO).
+
+To solve these architectural bottlenecks, Vercel created **Next.js**—a production-ready, full-stack React framework. Next.js extends React’s capabilities by providing out-of-the-box build tools, optimized rendering strategies, intuitive routing, and server-side utilities. Whether you are building a minimalist developer portfolio, a high-end startup landing page with sleek glassmorphism micro-interactions, or a massive global e-commerce enterprise, Next.js provides the architectural baseline needed to achieve optimal performance.
+
+In this comprehensive guide, we will break down the foundational concepts of Next.js, explore its dual-routing paradigms, dive deep into rendering mechanics, and build a hands-on production-ready application integrated with TypeScript and Tailwind CSS.
+
+---
+
+## 1. Why Next.js? The Paradigms of Modern Web Rendering
+
+To appreciate Next.js, we must first look at standard Client-Side Rendering (CSR) utilized by standard single-page applications (SPAs) built with Create React App or Vite. 
+
+In a traditional CSR environment, the server serves an almost empty HTML shell along with a massive JavaScript bundle. The user's browser must download, parse, and execute this JavaScript before any visible user interface renders. This results in a poor **Largest Contentful Paint (LCP)** metric and hinders web crawlers from accurately indexing your content.
+
+Next.js fundamentally transforms this by shifting rendering control back to the server. It offers three primary rendering strategies:
+
+### Server-Side Rendering (SSR)
+With SSR, Next.js pre-renders HTML on the server for *every single request*. When a user visits a route, the server fetches data dynamically, populates the React component tree, converts it to a raw HTML string, and sends it back to the browser. This ensures that the user views content instantly, making it perfect for dynamic dashboards, real-time analytics feeds, or personalized user profiles.
+
+### Static Site Generation (SSG)
+SSG builds your HTML pages exactly *once*—at build time. When a deployment pipeline runs, Next.js compiles every route and its corresponding data into static HTML and JSON files. These static assets are then pushed to a global Content Delivery Network (CDN) like Vercel. Because the server does not need to compute anything on runtime request, pages load with sub-millisecond latencies. SSG is ideal for marketing landing pages, blogs, and documentation networks.
+
+### Incremental Static Regeneration (ISR)
+ISR combines the performance of SSG with the dynamism of SSR. It allows you to update static pages in the background *after* you have built and deployed your site, without rebuilding the entire application. By specifying a revalidation interval (e.g., 60 seconds), Next.js serves the cached static page to visitors while silently regenerating the page in the background if the cache has expired.
+
+---
+
+## 2. Unboxing the Architecture: App Router vs. Pages Router
+
+Next.js currently supports two co-existing routing mechanisms, representing a monumental architectural evolution.
+
+### The Legacy: Pages Router
+Introduced at inception, the Pages Router maps routes directly to the file structure within a top-level `pages/` directory. For example, `pages/about.tsx` becomes accessible at `/about`. While intuitive, data fetching required specialized, page-level API functions like `getServerSideProps` or `getStaticProps`, limiting modular design within deeply nested component trees.
+
+### The Future: App Router
+Introduced in Next.js 13 and stabilized in subsequent releases, the **App Router** is built on top of **React Server Components (RSC)**. Operating inside an `app/` directory, it introduces a folder-based routing structure where folders define paths, and a specific `page.tsx` file makes that path publicly accessible.
+
+```text
+dashboard/
+├── layout.tsx     # Persistent layout shared across sub-routes
+├── page.tsx       # The visual interface for /dashboard
+├── loading.tsx    # Declarative loading state using React Suspense
+└── error.tsx      # Isolated error boundary for runtime crashes
+

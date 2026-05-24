@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ViewTransitions } from "next-view-transitions";
 
 import { Inter } from "next/font/google";
-import { Wrapper } from "./provider/wrapper";
+import { Wrapper } from "../provider/wrapper";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,10 +21,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.className} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-neutral-100 dark:bg-neutral-700">
-        <Wrapper>{children}</Wrapper>
-      </body>
-    </html>
+    <ViewTransitions>
+      <html lang="en" className={`${inter.className} h-full antialiased`}>
+        <body className="flex min-h-full flex-col bg-neutral-100 dark:bg-neutral-700">
+          <Wrapper>{children}</Wrapper>
+        </body>
+      </html>{" "}
+    </ViewTransitions>
   );
 }
