@@ -3,7 +3,12 @@
 import React, { useState } from "react";
 import { Container } from "../container";
 import Image from "next/image";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Link } from "next-view-transitions";
 
 type Navitems = {
@@ -33,6 +38,7 @@ export const NavBar = () => {
 
   const [hovered, setHovered] = useState<null | number>(null);
   const { scrollY } = useScroll();
+
   const [scrolled, setScrolled] = useState<boolean>(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
