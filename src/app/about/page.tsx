@@ -7,7 +7,7 @@ import { TimeLine } from "@/components/timeline";
 export default function aboutPage() {
   return (
     <div className="flex min-h-screen items-start justify-start">
-      <Container className="min-h-[200vh] p-4 md:pt-20 md:pb-10">
+      <Container className="min-h-screen p-4 md:pt-20 md:pb-10">
         <Heading>About me</Heading>
         <Subheading>
           I&apos;m a software engineer with a passion for building scalble and
