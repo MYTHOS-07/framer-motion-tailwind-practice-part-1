@@ -3,46 +3,20 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Link } from "next-view-transitions";
+import { PROJECT, projects as defaultProjects } from "@/constants/projects";
+import { SectionHeading } from "./section-heading";
 
-
-export const Projects = () => {
-  const projects = [
-    {
-      title: "Macbook Mockup",
-      src: "https://aceternity.com/cdn-cgi/image/width=2048/https://assets.aceternity.com/macbook-scroll.png",
-      description:
-        "A flight simulator that allows you to experience the thrill of flying",
-      href: "#",
-    },
-    {
-      title: "Flight Simulator",
-      src: "https://aceternity.com/cdn-cgi/image/width=2048/https://assets.aceternity.com/background-lines.webp",
-      description:
-        "A flight simulator that allows you to experience the thrill of flying",
-      href: "#",
-    },
-    {
-      title: "Flight Simulator",
-      src: "https://aceternity.com/cdn-cgi/image/width=2048/https://assets.aceternity.com/background-lines.webp",
-      description:
-        "A flight simulator that allows you to experience the thrill of flying",
-      href: "#",
-    },
-    {
-      title: "Macbook Mockup",
-      src: "https://aceternity.com/cdn-cgi/image/width=2048/https://assets.aceternity.com/macbook-scroll.png",
-      description:
-        "A flight simulator that allows you to experience the thrill of flying",
-      href: "#",
-    },
-  ];
-
+export const Projects = ({
+  projects = defaultProjects,
+}: {
+  projects?: PROJECT;
+}) => {
   return (
     <div className="py-10">
-      <p className="text-secondary max-w-lg pt-10 text-sm md:text-base">
+      <SectionHeading delay={0.5}>
         I love building web apps and products that can impacts millions of lives
-      </p>
-      <div className="grid grid-cols-1 gap-4 py-4 md:grid-cols-2">
+      </SectionHeading>
+      <div className="grid grid-cols-1 gap-4 py-4 md:grid-cols-3">
         {projects.map((project, idx) => (
           <motion.div
             initial={{

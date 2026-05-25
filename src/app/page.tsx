@@ -3,6 +3,8 @@ import { Heading } from "@/components/heading";
 import { LandingBlogs } from "@/components/landing-blogs";
 import { Projects } from "@/components/projects";
 import { Subheading } from "@/components/subheading";
+import { Testimonials } from "@/components/testimonials";
+import { projects } from "@/constants/projects";
 
 export default function Home() {
   return (
@@ -15,8 +17,9 @@ export default function Home() {
           efficient system, I&apos;m currently working as software engineer at
           Google
         </Subheading>
-        <Projects />
+        <Projects projects={projects.slice(0, 3)} />
         <LandingBlogs />
+        <Testimonials />
       </Container>
     </div>
   );

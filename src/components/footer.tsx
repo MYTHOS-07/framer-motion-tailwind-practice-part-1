@@ -9,7 +9,7 @@ import {
 
 export const Footer = () => {
   return (
-    <Container className="flex justify-between border-t border-neutral-100 p-3">
+    <Container className="flex justify-between border-t border-neutral-100 py-3 px-6">
       <p className="text-xs text-neutral-500">Built with love by Manu Arora</p>
       <div className="flex items-center justify-center gap-4">
         <Link href="https://x.com/mannupaaji">
