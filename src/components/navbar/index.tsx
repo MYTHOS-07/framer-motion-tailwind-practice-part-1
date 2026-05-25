@@ -24,7 +24,7 @@ export const NavBar = () => {
     },
     {
       title: "Project",
-      href: "/project",
+      href: "/projects",
     },
     {
       title: "Contact",

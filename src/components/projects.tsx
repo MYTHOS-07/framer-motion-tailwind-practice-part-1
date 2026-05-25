@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { easeInOut, motion } from "framer-motion";
-import Link from "next/link";
+import { motion } from "framer-motion";
+import { Link } from "next-view-transitions";
+
 
 export const Projects = () => {
   const projects = [
