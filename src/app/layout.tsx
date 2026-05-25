@@ -24,8 +24,8 @@ export default function RootLayout({
   return (
     <ViewTransitions>
       <html lang="en" className={`${inter.className} h-full antialiased`}>
-        <body className="flex min-h-full flex-col bg-neutral-100 dark:bg-neutral-700">
-          <Toaster position="top-center"/>
+        <body className="flex min-h-full flex-col bg-neutral-100 [--pattern-fg:var(--color-neutral-950)]/5  dark:[--pattern-fg:var(--color-white)]/10">
+          <Toaster position="top-center" />
           <Wrapper>{children}</Wrapper>
         </body>
       </html>

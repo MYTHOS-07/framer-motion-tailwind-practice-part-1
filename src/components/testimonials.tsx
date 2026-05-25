@@ -42,7 +42,7 @@ export const Testimonials = () => {
   ];
 
   return (
-    <div className="p-10">
+    <div className="shadow-section-inset px-4 py-10">
       <SectionHeading delay={0.8}>People Love my work</SectionHeading>
       <Marquee speed={20} pauseOnHover className="py-4">
         <div className="flex mask-[linear-gradient(to_right,transparent,white_10%,white_90%,transparent)] py-4">

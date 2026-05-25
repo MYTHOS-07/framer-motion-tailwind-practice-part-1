@@ -16,7 +16,7 @@ export const SectionHeading = ({
   return (
     <h2
       className={cn(
-        "max-w-lg pt-4 text-sm font-normal text-neutral-400 md:text-sm ",
+        "max-w-lg pt-4 px-4 text-sm font-normal text-neutral-400 md:text-sm ",
         className,
       )}
     >

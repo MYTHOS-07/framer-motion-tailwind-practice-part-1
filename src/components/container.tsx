@@ -11,11 +11,12 @@ export const Container = ({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-4xl bg-white dark:bg-black",
+        "mx-auto w-full max-w-4xl bg-white dark:bg-black relative",
         className,
       )}
     >
       {children}
+      
     </div>
   );
 };

@@ -17,6 +17,10 @@
     rgba(47, 48, 55, 0.05) 0px 16px 68px,
     rgba(255, 255, 255, 0.1) 0px 1px 0px inset;
 
+  --shadow-section-inset:
+    0px 1px 4px 0px var(--color-neutral-100) inset,
+    0px -1px 4px 0px var(--color-neutral-100) inset;
+
   --font-heading: var(--font-sans);
 
   --font-sans: var(--font-sans);

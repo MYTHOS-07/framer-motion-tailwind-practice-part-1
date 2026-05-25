@@ -12,7 +12,7 @@ export const Projects = ({
   projects?: PROJECT;
 }) => {
   return (
-    <div className="py-10">
+    <div className="my-4 border-y border-neutral-100 px-4 shadow-section-inset">
       <SectionHeading delay={0.5}>
         I love building web apps and products that can impacts millions of lives
       </SectionHeading>
